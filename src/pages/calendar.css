@@ -1,0 +1,66 @@
+/* FullCalendar themed to the Vaastava palette. */
+.vaastava-cal {
+  --fc-border-color: var(--color-line-soft);
+  --fc-page-bg-color: var(--color-surface);
+  --fc-neutral-bg-color: #f0f7f8;
+  --fc-today-bg-color: rgba(15, 164, 175, 0.08);
+  --fc-now-indicator-color: var(--color-coral);
+  --fc-non-business-color: rgba(0, 49, 53, 0.035);
+  --fc-highlight-color: rgba(15, 164, 175, 0.18);
+  --fc-list-event-hover-bg-color: #f0f7f8;
+  --fc-small-font-size: 0.72rem;
+  font-size: 0.82rem;
+}
+.vaastava-cal .fc-col-header-cell-cushion,
+.vaastava-cal .fc-daygrid-day-number { color: var(--color-ink-soft); font-weight: 600; text-decoration: none; padding: 6px 8px; }
+.vaastava-cal .fc-col-header-cell { background: #f7fbfc; }
+.vaastava-cal .fc-timegrid-slot-label-cushion,
+.vaastava-cal .fc-timegrid-axis-cushion { color: var(--color-ink-faint); font-family: var(--font-mono); font-size: 0.7rem; }
+.vaastava-cal .fc-timegrid-slot { height: 2.6em; }
+.vaastava-cal .fc-scrollgrid { border-radius: 10px; overflow: hidden; }
+.vaastava-cal .fc-day-today .fc-daygrid-day-number { color: var(--color-terracotta-ink); }
+
+/* Events: thin, readable cards with a coloured spine. FullCalendar paints .fc-event-main white by
+   default; text must inherit the per-status ink set on the event below. */
+.vaastava-cal { --fc-event-text-color: var(--color-cocoa); --fc-event-bg-color: #e6f4f6; --fc-event-border-color: transparent; }
+.vaastava-cal .fc-event-main,
+.vaastava-cal .fc-event-main-frame,
+.vaastava-cal .fc-daygrid-event .fc-event-title,
+.vaastava-cal .fc-daygrid-event .fc-event-time { color: inherit !important; }
+.vaastava-cal .fc-event { border: 0; border-radius: 8px; box-shadow: 0 1px 0 rgba(0, 49, 53, 0.06); cursor: pointer; overflow: hidden; }
+.vaastava-cal .fc-timegrid-event .fc-event-main,
+.vaastava-cal .fc-daygrid-event { padding: 3px 6px 3px 8px; }
+.ev-inner { display: flex; flex-direction: column; gap: 1px; min-width: 0; line-height: 1.25; }
+.ev-title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-meta { font-size: 0.68rem; opacity: 0.85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.ev-confirmed { background: #e6f4f6 !important; color: var(--color-cocoa) !important; border-left: 3px solid var(--color-burgundy) !important; }
+.ev-rescheduled { background: #fbeee9 !important; color: var(--color-cocoa) !important; border-left: 3px solid var(--color-terracotta) !important; }
+.ev-pending { background: repeating-linear-gradient(135deg, #f0f7f8, #f0f7f8 6px, #fbeee9 6px, #fbeee9 12px) !important; color: var(--color-cocoa) !important; border: 1px dashed var(--color-saffron) !important; }
+.ev-completed { background: var(--color-success-bg) !important; color: var(--color-success) !important; border-left: 3px solid var(--color-success) !important; }
+.ev-cancelled { background: var(--color-cream) !important; color: var(--color-ink-faint) !important; border-left: 3px solid var(--color-ink-faint) !important; }
+.ev-cancelled .ev-title { text-decoration: line-through; }
+.ev-followup { background: var(--color-lavender) !important; color: var(--color-info) !important; border-left: 3px solid var(--color-rose) !important; }
+.vaastava-cal .fc-event:hover { filter: brightness(0.97); }
+.vaastava-cal .fc-event:focus-visible { outline: 2px solid var(--color-terracotta-ink); outline-offset: 1px; }
+
+/* Background: holidays and blocked time. */
+.vaastava-cal .bg-holiday { background: repeating-linear-gradient(45deg, rgba(150, 71, 52, 0.12), rgba(150, 71, 52, 0.12) 6px, transparent 6px, transparent 12px) !important; opacity: 1; }
+.vaastava-cal .bg-blocked { background: repeating-linear-gradient(45deg, rgba(55, 81, 79, 0.1), rgba(55, 81, 79, 0.1) 6px, transparent 6px, transparent 12px) !important; opacity: 1; }
+.fc-bg-label { display: block; padding: 2px 6px; font-size: 0.65rem; font-weight: 700; color: var(--color-burgundy); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* List (agenda) view */
+.vaastava-cal .fc-list { border-radius: 10px; }
+.vaastava-cal .fc-list-day-cushion { background: #f7fbfc !important; }
+.vaastava-cal .fc-list-event td { background: transparent !important; }
+.vaastava-cal .fc-list-event-dot { border-color: var(--color-terracotta); }
+.vaastava-cal .fc-list-event.ev-followup .fc-list-event-dot { border-color: var(--color-rose); }
+.vaastava-cal .fc-list-event.ev-completed .fc-list-event-dot { border-color: var(--color-success); }
+.vaastava-cal .fc-list-event.ev-pending .fc-list-event-dot { border-color: var(--color-saffron); }
+
+.legend-swatch { display: inline-block; width: 14px; height: 10px; border-radius: 3px; }
+
+@media (max-width: 767px) {
+  .vaastava-cal { font-size: 0.78rem; }
+  .vaastava-cal .fc-timegrid-slot { height: 2.2em; }
+}

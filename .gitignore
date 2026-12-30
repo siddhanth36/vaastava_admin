@@ -1,0 +1,9 @@
+node_modules
+dist
+*.tsbuildinfo
+.env
+
+# Real environment files are never committed (examples are)
+.env.*
+!.env.example
+.vercel
