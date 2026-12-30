@@ -8,7 +8,6 @@
   },
   "scripts": {
     "dev": "vite",
-    "demo": "vite --mode demo",
     "build": "tsc -b && vite build",
     "typecheck": "tsc -b",
     "preview": "vite preview"
